@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMA‑Shield｜專案時程 Timeline · iGEM 2026 NTHU</title>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#070b14; --bg2:#0d1320; --surface:#121a2b; --surface2:#16203400;
+    --card:#131c2e; --border:#26334a; --border2:#33425e;
+    --text:#e6edf6; --muted:#93a3bb; --faint:#64748b;
+    --wet:#22d3ee; --wet-bg:rgba(34,211,238,.10); --wet-bd:rgba(34,211,238,.35);
+    --dry:#a78bfa; --dry-bg:rgba(167,139,250,.10); --dry-bd:rgba(167,139,250,.35);
+    --hand:#fbbf24; --hand-bg:rgba(251,191,36,.10); --hand-bd:rgba(251,191,36,.35);
+    --ms:#34d399; --ms-bg:rgba(52,211,153,.12); --ms-bd:rgba(52,211,153,.4);
+    --accent:#5eead4; --accent2:#2dd4bf;
+    --shadow:0 10px 40px rgba(0,0,0,.45);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.7; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  /* ambient background */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(45,212,191,.10), transparent 60%),
+      radial-gradient(800px 600px at 95% 8%, rgba(167,139,250,.10), transparent 55%),
+      radial-gradient(700px 500px at 50% 110%, rgba(34,211,238,.08), transparent 60%),
+      var(--bg);}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:54px 54px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000,transparent 80%)}
+  a{color:var(--accent);text-decoration:none}
+  ::selection{background:rgba(94,234,212,.3)}
+
+  /* ===== NAV ===== */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(16px);
+    background:rgba(7,11,20,.72);border-bottom:1px solid var(--border)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px;white-space:nowrap}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .brand small{font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.5px}
+  .nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);font-size:.85rem;padding:6px 11px;border-radius:8px;transition:.2s}
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+  .today-pill{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--text);
+    background:var(--ms-bg);border:1px solid var(--ms-bd);padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .today-pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--ms);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ===== HERO ===== */
+  header.hero{padding:130px 0 50px;text-align:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--border2);background:rgba(255,255,255,.02);padding:7px 16px;border-radius:999px;margin-bottom:26px}
+  h1.title{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:900;letter-spacing:-1.5px;line-height:1.02;
+    background:linear-gradient(135deg,#fff 20%,#5eead4 60%,#a78bfa 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .subtitle{font-size:clamp(1rem,2.3vw,1.3rem);color:var(--muted);margin-top:18px;font-weight:500}
+  .subtitle b{color:var(--text);font-weight:700}
+  /* pathway strip */
+  .pathway{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:34px auto 6px;max-width:760px}
+  .mol{font-weight:800;font-size:.95rem;padding:8px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border2)}
+  .mol.start{color:var(--wet);border-color:var(--wet-bd)}
+  .mol.end{color:var(--ms);border-color:var(--ms-bd)}
+  .arrow{display:flex;flex-direction:column;align-items:center;color:var(--faint);font-size:.66rem;min-width:54px}
+  .arrow span{color:var(--accent);font-weight:700}
+  .arrow .ln{font-size:1.1rem;line-height:.6;color:var(--border2)}
+  .hero-note{font-size:.82rem;color:var(--faint);margin-top:8px}
+
+  /* key date chips */
+  .keydates{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .kd{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 22px;min-width:190px;text-align:left;position:relative;overflow:hidden;transition:.25s}
+  .kd:hover{transform:translateY(-4px);border-color:var(--border2)}
+  .kd .kd-date{font-size:1.5rem;font-weight:900;letter-spacing:-.5px}
+  .kd .kd-label{font-size:.84rem;color:var(--muted);margin-top:3px}
+  .kd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .kd.now::before{background:var(--ms)} .kd.now .kd-date{color:var(--ms)}
+  .kd.key::before{background:var(--hand)} .kd.key .kd-date{color:var(--hand)}
+  .kd.go::before{background:var(--wet)} .kd.go .kd-date{color:var(--wet)}
+  .kd.end::before{background:var(--dry)} .kd.end .kd-date{color:var(--dry)}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:60px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-k{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .sec-head h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:850;letter-spacing:-.5px;margin-top:8px}
+  .sec-head p{color:var(--muted);margin-top:10px;max-width:720px}
+
+  /* legend */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+  .lg{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+  .lg i{width:13px;height:13px;border-radius:4px;display:inline-block}
+  .lg.wet i{background:var(--wet)} .lg.dry i{background:var(--dry)}
+  .lg.hand i{background:var(--hand)} .lg.ms i{background:var(--ms)}
+
+  /* ===== MONTH RULER ===== */
+  .ruler{display:flex;gap:4px;margin-top:8px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg2)}
+  .rseg{flex:1 1 0;padding:14px 12px;position:relative;min-width:0;border-right:1px solid var(--border);transition:.2s;cursor:pointer}
+  .rseg:last-child{border-right:none}
+  .rseg:hover{background:rgba(255,255,255,.03)}
+  .rseg .rp{font-weight:800;font-size:.92rem}
+  .rseg .rm{font-size:.74rem;color:var(--faint);margin-top:2px}
+  .rseg .rt{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.35}
+  .rseg.cur{background:linear-gradient(180deg,rgba(52,211,153,.14),transparent)}
+  .rseg.cur::before{content:"今天";position:absolute;top:6px;right:8px;font-size:.62rem;color:var(--ms);font-weight:700;
+    background:var(--ms-bg);border:1px solid var(--ms-bd);padding:1px 7px;border-radius:999px}
+  .rseg.keyp{background:linear-gradient(180deg,rgba(251,191,36,.12),transparent)}
+  .rbar{display:flex;height:6px;margin-top:10px;border-radius:999px;overflow:hidden}
+  .rbar-fill{height:100%}
+
+  /* ===== TIMELINE ===== */
+  .timeline{position:relative;margin-top:10px}
+  .timeline::before{content:"";position:absolute;left:26px;top:14px;bottom:14px;width:2px;
+    background:linear-gradient(180deg,var(--ms),var(--hand) 16%,var(--wet) 45%,var(--dry));opacity:.5}
+  .phase{position:relative;padding-left:74px;margin-bottom:30px}
+  .node{position:absolute;left:6px;top:6px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:.95rem;background:var(--surface);border:2px solid var(--border2);color:var(--muted);z-index:2}
+  .phase.current .node{border-color:var(--ms);color:var(--ms);box-shadow:0 0 0 5px rgba(52,211,153,.14)}
+  .phase.key .node{border-color:var(--hand);color:var(--hand);box-shadow:0 0 0 5px rgba(251,191,36,.14)}
+
+  .pcard{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--border);border-radius:18px;
+    padding:22px 24px;box-shadow:var(--shadow);transition:.28s}
+  .pcard:hover{border-color:var(--border2);transform:translateY(-3px)}
+  .phase.current .pcard{border-color:var(--ms-bd)}
+  .phase.key .pcard{border-color:var(--hand-bd)}
+  .phead{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .pdate{font-size:.82rem;font-weight:700;color:var(--text);background:var(--surface);border:1px solid var(--border2);
+    padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .pdate small{color:var(--faint);font-weight:500;margin-left:5px}
+  .phead h3{font-size:1.22rem;font-weight:800;flex:1;min-width:200px}
+  .phead h3 .pk{color:var(--faint);font-weight:800;margin-right:8px}
+  .ms-chip{font-size:.78rem;font-weight:700;color:var(--ms);background:var(--ms-bg);border:1px solid var(--ms-bd);
+    padding:5px 12px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  .plead{color:var(--muted);font-size:.92rem;margin:14px 0 16px}
+
+  .tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .track{border-radius:13px;padding:15px 16px;border:1px solid}
+  .track.wet{background:var(--wet-bg);border-color:var(--wet-bd)}
+  .track.dry{background:var(--dry-bg);border-color:var(--dry-bd)}
+  .track h4{font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .track.wet h4{color:var(--wet)} .track.dry h4{color:var(--dry)}
+  .track ul{list-style:none}
+  .track li{font-size:.85rem;color:var(--text);padding-left:16px;position:relative;margin:5px 0;line-height:1.5}
+  .track li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px}
+  .track.wet li::before{background:var(--wet)} .track.dry li::before{background:var(--dry)}
+
+  .handoff{margin-top:14px;border:1px dashed var(--hand-bd);background:var(--hand-bg);border-radius:13px;overflow:hidden}
+  .handoff .hh{font-size:.74rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--hand);
+    padding:9px 16px;border-bottom:1px dashed var(--hand-bd);display:flex;align-items:center;gap:8px}
+  .hgrid{display:grid;grid-template-columns:1fr 1fr}
+  .hcell{padding:13px 16px;font-size:.85rem}
+  .hcell:first-child{border-right:1px dashed var(--hand-bd)}
+  .hcell .hlabel{font-size:.74rem;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .hcell.w2d .hlabel{color:var(--wet)} .hcell.d2w .hlabel{color:var(--dry)}
+  .hcell .htext{color:var(--text);line-height:1.5}
+
+  /* ===== LOOP (calibration) ===== */
+  .loopgrid{display:grid;grid-template-columns:1fr;gap:12px}
+  .looprow{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:10px;
+    background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;transition:.25s}
+  .looprow:hover{border-color:var(--border2);transform:translateX(4px)}
+  .lo-wet,.lo-dry{display:flex;flex-direction:column;gap:3px}
+  .lo-wet .tg{color:var(--wet)} .lo-dry .tg{color:var(--dry)}
+  .tg{font-size:.7rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+  .lo-txt{font-size:.88rem;color:var(--text);line-height:1.4}
+  .lo-mid{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--hand);font-size:.62rem}
+  .lo-mid .sw{font-size:1.3rem;line-height:.8}
+  .lo-model{font-weight:800;color:var(--hand)}
+  .loop-note{font-size:.82rem;color:var(--faint);margin-top:14px;padding:12px 16px;border-left:3px solid var(--border2);background:var(--bg2);border-radius:0 10px 10px 0}
+
+  /* ===== TIER ladder ===== */
+  .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .tier{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative;transition:.25s}
+  .tier:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .tier .tn{font-size:1.5rem;font-weight:900;color:var(--accent)}
+  .tier .tl{font-size:.86rem;font-weight:700;margin:4px 0 8px}
+  .tier .tc{font-size:.78rem;color:var(--muted);line-height:1.45}
+  .tier .tcond{font-size:.72rem;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+  .tier .map{position:absolute;top:12px;right:12px;font-size:.64rem;color:var(--dry);background:var(--dry-bg);border:1px solid var(--dry-bd);padding:2px 7px;border-radius:999px}
+
+  /* ===== MODULES & MODELS ===== */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .mcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;transition:.25s}
+  .mcard:hover{transform:translateY(-4px);border-color:var(--border2)}
+  .mcard .mtag{font-size:.72rem;font-weight:800;letter-spacing:1px;color:var(--accent)}
+  .mcard h4{font-size:1.05rem;font-weight:800;margin:6px 0 8px}
+  .mcard p{font-size:.85rem;color:var(--muted);line-height:1.55}
+  .models4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .model{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;transition:.25s}
+  .model:hover{transform:translateY(-4px);border-color:var(--dry-bd)}
+  .model .mk{font-size:1.1rem;font-weight:900;color:var(--dry)}
+  .model h5{font-size:.92rem;font-weight:800;margin:5px 0 6px}
+  .model p{font-size:.78rem;color:var(--muted);line-height:1.45}
+
+  /* notes */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .note{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--hand);border-radius:0 12px 12px 0;padding:14px 16px}
+  .note b{color:var(--hand)} .note span{font-size:.85rem;color:var(--muted)}
+
+  footer{border-top:1px solid var(--border);margin-top:40px;padding:30px 0 50px;text-align:center;color:var(--faint);font-size:.82rem}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media(max-width:860px){
+    .tiers{grid-template-columns:repeat(2,1fr)}
+    .models4{grid-template-columns:repeat(2,1fr)}
+    .cards3{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media(max-width:620px){
+    .tracks{grid-template-columns:1fr}
+    .hgrid{grid-template-columns:1fr}
+    .hcell:first-child{border-right:none;border-bottom:1px dashed var(--hand-bd)}
+    .looprow{grid-template-columns:1fr;gap:6px;text-align:left}
+    .lo-mid{flex-direction:row;justify-content:flex-start}
+    .lo-mid .sw{transform:rotate(90deg)}
+    .ruler{flex-direction:column}
+    .rseg{border-right:none;border-bottom:1px solid var(--border)}
+    .tiers{grid-template-columns:1fr} .models4{grid-template-columns:1fr} .notes{grid-template-columns:1fr}
+    .phase{padding-left:58px} .timeline::before{left:20px} .node{left:2px;width:36px;height:36px}
+    .keydates .kd{min-width:140px;flex:1}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="dot"></span>TMA‑Shield <small>iGEM 2026 · NTHU</small></div>
+    <div class="nav-links">
+      <a href="#ruler">總覽</a>
+      <a href="#timeline">時程</a>
+      <a href="#loop">交付迴圈</a>
+      <a href="#tier">Tier</a>
+      <a href="#modules">模組</a>
+      <a href="#models">模型</a>
+    </div>
+    <div class="today-pill"><span class="pulse"></span>今天 6/16 · 週期 0</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">專案時程 Timeline · 工作藍圖</div>
+    <h1 class="title">TMA‑Shield</h1>
+    <p class="subtitle">工程化 <b><i>Bacillus subtilis</i> 168</b> 降解三甲胺 · 甲醛自顯 biosensor · 連續流 MBBR<br>
+      <span style="font-size:.92rem">三模組 DBTL · Wet Lab ↔ Dry Lab 全程協作校準</span></p>
+
+    <div class="pathway">
+      <span class="mol start">TMA</span>
+      <span class="arrow"><span class="ln">→</span><span>Tmm</span></span>
+      <span class="mol">TMAO</span>
+      <span class="arrow"><span class="ln">→</span><span>Tdm</span></span>
+      <span class="mol">DMA</span>
+      <span class="arrow"><span class="ln">→</span><span>Dmm</span></span>
+      <span class="mol">MMA</span>
+      <span class="arrow"><span class="ln">→</span><span>NMG</span></span>
+      <span class="mol end">NH₃</span>
+    </div>
+    <div class="hero-note">每步去甲基放 1 甲醛 → 由原生 HxlR–hxlAB 解毒，同一系統借作 biosensor「自報降解中」</div>
+
+    <div class="keydates">
+      <div class="kd now"><div class="kd-date">6/16</div><div class="kd-label">今日 · 設計定案 + 模型 baseline</div></div>
+      <div class="kd key"><div class="kd-date">6/23</div><div class="kd-label">⭐ 進實驗室學技術 + 序列下單</div></div>
+      <div class="kd go"><div class="kd-date">7月</div><div class="kd-label">序列到貨 · 正式開始實作</div></div>
+      <div class="kd end"><div class="kd-date">10月</div><div class="kd-label">數據凍結 · wiki / 展示就緒</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MONTH RULER ===== -->
+<section id="ruler">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-k">At a glance</div>
+      <h2>五個月 · 六階段總覽</h2>
+      <p>從本週設計定案到 10 月數據凍結。色塊代表各階段在月份上的相對位置；點任一段可捲到細目。</p>
+      <div class="legend">
+        <span class="lg wet"><i></i>Wet Lab 產出/量測</span>
+        <span class="lg dry"><i></i>Dry Lab 模型</span>
+        <span class="lg hand"><i></i>Wet↔Dry 交付</span>
+        <span class="lg ms"><i></i>里程碑</span>
+      </div>
+    </div>
+    <div class="ruler rv">
+      <div class="rseg cur" data-go="P0"><div class="rp">P0 設計</div><div class="rm">6/16–6/22</div><div class="rt">構築定版 · 四模型 baseline</div></div>
+      <div class="rseg keyp" data-go="P1"><div class="rp">P1 下單 ⭐</div><div class="rm">6/23–6月底</div><div class="rt">學技術 · 序列下單</div></div>
+      <div class="rseg" data-go="P2"><div class="rp">P2 單元驗證</div><div class="rm">7 月</div><div class="rt">單酵素活性 · biosensor</div></div>
+      <div class="rseg" data-go="P3"><div class="rp">P3 全路徑批次</div><div class="rm">8 月</div><div class="rt">整合菌株 · Tier‑1</div></div>
+      <div class="rseg" data-go="P4"><div class="rp">P4 連續流</div><div class="rm">9 月</div><div class="rt">MBBR · Tier‑2/3</div></div>
+      <div class="rseg" data-go="P5"><div class="rp">P5 收斂/文件</div><div class="rm">10 月</div><div class="rt">重複 · 數據凍結</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-k">DBTL · 六階段</div>
+      <h2>逐階段時程與 Wet ↔ Dry 交付</h2>
+      <p>每階段都標明：🧪 Wet 做什麼、💻 Dry 做什麼，以及兩者之間 <b style="color:var(--hand)">必須互相交付的數據與模型</b>（黃色交付帶）。</p>
+    </div>
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+
+<!-- ===== LOOP ===== -->
+<section id="loop">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-k">Calibration loop</div>
+      <h2>Wet ↔ Dry 校準迴圈</h2>
+      <p>整季不是各做各的：同一組 wet 數據反覆校準四個模型，模型再回饋下一輪該怎麼做（手冊 §1.4 / 第八章）。</p>
+    </div>
+    <div class="loopgrid rv" id="loopgrid"></div>
+    <div class="loop-note rv"><b style="color:var(--accent)">校準節奏：</b>
+      Cycle 1 文獻預設跑 baseline → 風險清單　·　Cycle 2 以酵素 assay / biosensor 數據覆寫 M‑A·M‑D　·　Cycle 3 解 M‑A 參數估計反推難測參數　·　Cycle 4 以出水再校準 M‑C。</div>
+  </div>
+</section>
+
+<!-- ===== TIER ===== -->
+<section id="tier">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-k">Deliverable ladder</div>
+      <h2>Tier 達標階梯</h2>
+      <p>Tier 是階梯不是全有全無；以 5 mM TMA 為定錨起點。右上標籤為對應階段。</p>
+    </div>
+    <div class="tiers rv" id="tiers"></div>
+  </div>
+</section>
+
+<!-- ===== MODULES ===== -->
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-k">System</div><h2>三大模組</h2></div>
+    <div class="cards3 rv">
+      <div class="mcard"><div class="mtag">M1 · DEGRADATION</div><h4>降解模組</h4><p>TMA→TMAO→DMA→MMA→NH₃ 去甲基 operon ＋ 原生/強化甲醛解毒。主判準＝<b style="color:var(--ms)">NH₃ 礦化率</b>（非 TMA 消失率）。</p></div>
+      <div class="mcard"><div class="mtag">M2 · BIOSENSOR</div><h4>甲醛自顯感測</h4><p>原生 HxlR–P_hxlA 感測甲醛（＝路徑通量）→ sfGFP；每步去甲基放甲醛，訊號正比降解活性，細胞「自報正在吃 TMA」。</p></div>
+      <div class="mcard"><div class="mtag">M3 · CONTINUOUS FLOW</div><h4>連續流 MBBR</h4><p>K1/K3 懸浮載體、TasA/BslA 生物膜、HRT 設計，於移動床反應器驗證可放大性與長時穩態。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODELS ===== -->
+<section id="models">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-k">Dry lab</div><h2>四個模型（tmashield_drylab/）</h2></div>
+    <div class="models4 rv">
+      <div class="model"><div class="mk">M‑A</div><h5>路徑動力學 ODE</h5><p>核心：去甲基級聯 + 甲醛毒性 + NADPH 池。定位瓶頸（Dmm）與甲醛峰值。</p></div>
+      <div class="model"><div class="mk">M‑B</div><h5>代謝負擔 FBA</h5><p>COBRApy；TMA 負載 vs 生長/NADPH。正式用 <i>B. subtilis</i> iYO844。給最大可承受負載。</p></div>
+      <div class="model"><div class="mk">M‑C</div><h5>MBBR 反應‑擴散</h5><p>1D 生物膜：有效因子 η、最佳膜厚（50–200 μm）、HRT 與出水預測。</p></div>
+      <div class="model"><div class="mk">M‑D</div><h5>Biosensor 校正</h5><p>Hill 擬合 EC50/LOD/動態範圍；sRGB→CIELAB ΔE，補比色低濃度死區。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NOTES ===== -->
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-k">Across all phases</div><h2>全程注意事項</h2></div>
+    <div class="notes rv">
+      <div class="note"><b>TMA 揮發</b><br><span>所有降解實驗必設 abiotic 對照（熱滅活菌＋同曝氣/pH）；TMA·HCl 配料、密閉曝氣＋尾氣處理。</span></div>
+      <div class="note"><b>NH₃ 背景</b><br><span>礦化讀出改用 minimal medium，避免複合培養基氮源干擾；總氮平衡 / 外包 IC 佐證。</span></div>
+      <div class="note"><b>甲醛是核心前提</b><br><span>每分子 TMA 最多放 3 當量甲醛 → 補強瓶頸 Dmm 必須同步上調 hxlAB。</span></div>
+      <div class="note"><b>時程過緊備案</b><br><span>週期 1 即凍結範圍；核心優先；Stage B（MMA→NH₃, NMG 8 基因）僅在 Stage A 驗證後再加。</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--text)">TMA‑Shield 專案時程 v1.0</b> · 依《TMA‑Shield 工作手冊 v1.0》整理</p>
+    <p style="margin-top:6px">國立清華大學 · iGEM 2026 ｜ 數值/參數一律以校準後實測為準</p>
+  </div>
+</footer>
+
+<script>
+const phases=[
+ {id:"P0",pk:"P0",tag:"設計",title:"設計定案 + 模型 baseline",date:"6/16 – 6/22",note:"本週",cls:"current",
+  lead:"把三模組構築圖定版、凍結要合成的序列；dry‑lab 四模型先用文獻預設跑出 baseline。",
+  wet:["定案三模組構築圖（基因序、整合位點 amyE/lacA/thrC）","異源基因密碼子最佳化、去除限制位點","切分 MoClo 片段"],
+  dry:["M‑A/B/C/D 以文獻預設跑 baseline","輸出「預期行為 + 風險清單」"],
+  w2d:"構築設計草案（基因順序、RBS 起點、預定整合位點）",
+  d2w:"M‑A 點出瓶頸＝Dmm；補強瓶頸會把甲醛峰值由 ~0.6 推到 ~5 mM ⇒「Dmm 給強 RBS 必須同步上調 hxlAB」，此相對表現比例直接寫進下單序列",
+  ms:"序列設計定版 · 四模型 baseline"},
+ {id:"P1",pk:"P1",title:"進實驗室 + 序列下單",date:"6/23 – 6 月底",note:"⭐ 關鍵節點",cls:"key",
+  lead:"學會核心濕實驗技術、定案並送出序列合成、把後續要用的試劑與標準曲線準備好。",
+  wet:["🎓 學技術：168 自然勝任態轉形、MoClo 一鍋組裝、NADPH 340 nm、Nash 甲醛比色、螢光盤讀、結晶紫生物膜","🛒 下單：gBlocks（tmm/tdm/dmmDABC/sfGFP）、真序列 Pveg/P_hxlA、引子","備 BioBrick Box 載體（pBS1C/2E/4S）與 168 勝任態","建立 assay 標準曲線、設計 abiotic 對照"],
+  dry:["完成四模型 baseline 圖","整理待測參數清單"],
+  w2d:"最終下單的序列與構築（定版 RBS / 啟動子選擇）",
+  d2w:"優先量測清單——以 Sobol 敏感度排序，告訴 wet「哪些 Km / EC50 / 速率常數對模型最關鍵、7 月要先量」",
+  ms:"序列送出 · 技術上手 · assay 曲線就緒"},
+ {id:"P2",pk:"P2",title:"單元驗證",date:"7 月",note:"實作正式開始",cls:"",
+  lead:"序列到貨後，先逐一確認單酵素活性與 biosensor 劑量響應，再回頭餵模型。",
+  wet:["轉形單酵素表現構築與 P_hxlA–sfGFP biosensor","Tmm 以 NADPH 340 nm、Tdm/Dmm 以 Nash 測甲醛","biosensor 甲醛梯度 → EC50 / LOD / 動態範圍"],
+  dry:["以實測覆寫 M‑A 動力學參數","M‑D 擬合真實 EC50 / LOD","回饋最佳 RBS 與 Tier‑1 礦化預測"],
+  w2d:"各酵素 Km / 比活性（kcat）、甲醛劑量響應、初步生長 vs TMA 負載",
+  d2w:"覆寫後的 M‑A / M‑D 參數、最佳 RBS 強度組合、Tier‑1 礦化率預測",
+  ms:"≥3 酵素具活性 · 可用劑量響應曲線"},
+ {id:"P3",pk:"P3",title:"全路徑整合 + 批次降解",date:"8 月",note:"",cls:"",
+  lead:"把四步去甲基 + 甲醛解毒串成完整菌株，跑批次礦化並驗證瓶頸假設。",
+  wet:["完成多位點整合菌株（amyE/lacA/thrC）","5 mM TMA、30°C 好氧、24 h 批次","測 NH₃ 礦化率、DMA/MMA 中間物、甲醛","務必納入 abiotic 揮發對照"],
+  dry:["M‑A 參數估計（fit_to_data）反推難測參數","M‑B FBA 給最大可承受負載 / 共基質","驗證 / 修正瓶頸假設"],
+  w2d:"批次時間序列（各胺 / 甲醛 / NH₃ / 菌量）、生長曲線",
+  d2w:"反推後的動力學參數、最大可承受負載 / 共基質需求 → 操作參數修正",
+  ms:"達 Tier‑1（礦化 ≥80%，DMA/HCHO 不顯著累積）"},
+ {id:"P4",pk:"P4",title:"連續流 MBBR",date:"9 月",note:"",cls:"",
+  lead:"把批次驗證過的菌株放進連續流反應器，做 HRT 設計與長時穩態。",
+  wet:["建置 50 mL 級 MBBR（K1/K3 載體）、接種生物膜","HRT 掃描、168 h 穩態出水","線上 biosensor、結晶紫/CLSM 生物膜定量","扣除揮發"],
+  dry:["M‑C 給最佳膜厚（50–200 μm）/ HRT / 出水預測","以實測再校準（R²/RMSE）","定出操作窗與 Tier‑3 達標路徑"],
+  w2d:"連續流出水時間序列、生物膜厚度 / 批次速率常數",
+  d2w:"最佳膜厚 / HRT / 出水預測、再校準後的 M‑C、操作窗",
+  ms:"達 Tier‑2/3 · 穩態出水達標（已扣揮發）"},
+ {id:"P5",pk:"P5",title:"重複收斂 + 文件",date:"10 月",note:"終點",cls:"",
+  lead:"補生物重複與場域擬真，凍結數據，完成 wiki / Measurement / Modeling / 展示。",
+  wet:["n≥3 生物重複","稀釋實廠 / 模擬廢水（Tier‑4）","安全 readout 運作確認"],
+  dry:["全模型再校準（R²/RMSE）","量測不確定度彙整","Measurement / Modeling 章節定稿"],
+  w2d:"全套重複數據 + 量測不確定度",
+  d2w:"全模型再校準結果、不確定度彙整 → 文件定稿",
+  ms:"數據凍結 · wiki / 展示就緒"}
+];
+
+const loop=[
+ {wet:"酵素 Km / 比活性、甲醛劑量響應",model:"M‑A · M‑D",dry:"瓶頸定位、Tier‑1 礦化預測、最佳 RBS"},
+ {wet:"生長 vs TMA 負載、生長曲線",model:"M‑B",dry:"最大可承受負載、共基質需求"},
+ {wet:"生物膜厚度、批次速率常數",model:"M‑C",dry:"最佳膜厚、HRT 設計、出水預測"},
+ {wet:"連續流出水時間序列",model:"全模型",dry:"操作參數修正、Tier‑3 達標路徑"}
+];
+
+const tiers=[
+ {n:"T0",l:"元件",c:"各酵素可測活性；biosensor 有劑量響應",cond:"單元件",map:""},
+ {n:"T1",l:"全路徑批次",c:"NH₃ 礦化 ≥80%；DMA/HCHO 不顯著累積",cond:"5 mM TMA · 30°C · 24 h",map:"P3"},
+ {n:"T2",l:"壓力測試",c:"維持 ≥70% 礦化；biosensor 線性",cond:"變動 pH 6–8 / 鹽度 / 負載",map:"P4"},
+ {n:"T3",l:"連續流",c:"穩態出水達標、生物膜留存",cond:"HRT 2–6 h · 168 h（已扣揮發）",map:"P4"},
+ {n:"T4",l:"場域擬真",c:"對實際基質仍達標、安全 readout 運作",cond:"稀釋實廠 / 模擬廢水",map:"P5"}
+];
+
+// render timeline
+document.getElementById("tl").innerHTML=phases.map(p=>`
+ <div class="phase ${p.cls}" id="${p.id}">
+   <div class="node">${p.pk}</div>
+   <div class="pcard">
+     <div class="phead">
+       <span class="pdate">${p.date}${p.note?` <small>${p.note}</small>`:""}</span>
+       <h3>${p.title}</h3>
+       <span class="ms-chip">🎯 ${p.ms}</span>
+     </div>
+     <p class="plead">${p.lead}</p>
+     <div class="tracks">
+       <div class="track wet"><h4>🧪 Wet Lab</h4><ul>${p.wet.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+       <div class="track dry"><h4>💻 Dry Lab</h4><ul>${p.dry.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+     </div>
+     <div class="handoff">
+       <div class="hh">🔁 本階段交付（Hand‑off）</div>
+       <div class="hgrid">
+         <div class="hcell w2d"><div class="hlabel">🧪 Wet → 💻 Dry</div><div class="htext">${p.w2d}</div></div>
+         <div class="hcell d2w"><div class="hlabel">💻 Dry → 🧪 Wet</div><div class="htext">${p.d2w}</div></div>
+       </div>
+     </div>
+   </div>
+ </div>`).join("");
+
+// render loop
+document.getElementById("loopgrid").innerHTML=loop.map(r=>`
+ <div class="looprow">
+   <div class="lo-wet"><span class="tg">🧪 Wet 產生</span><span class="lo-txt">${r.wet}</span></div>
+   <div class="lo-mid"><span class="sw">⇄</span><span class="lo-model">${r.model}</span></div>
+   <div class="lo-dry"><span class="tg">💻 Dry 回饋</span><span class="lo-txt">${r.dry}</span></div>
+ </div>`).join("");
+
+// render tiers
+document.getElementById("tiers").innerHTML=tiers.map(t=>`
+ <div class="tier">${t.map?`<span class="map">${t.map}</span>`:""}
+   <div class="tn">${t.n}</div><div class="tl">${t.l}</div>
+   <div class="tc">${t.c}</div><div class="tcond">${t.cond}</div>
+ </div>`).join("");
+
+// ruler -> scroll to phase
+document.querySelectorAll(".rseg").forEach(s=>s.addEventListener("click",()=>{
+  const el=document.getElementById(s.dataset.go); if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+}));
+
+// reveal on scroll
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// also reveal phases & loop rows progressively
+document.querySelectorAll(".phase,.looprow,.tier,.mcard,.model").forEach((el,i)=>{
+  el.classList.add("rv"); el.style.transitionDelay=(i%4*40)+"ms"; io.observe(el);
+});
+</script>
+</body>
+</html>
